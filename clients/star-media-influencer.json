@@ -180,10 +180,10 @@
       "E-com & Web/App",
       "Social Media & AI",
       "24/7 Automation",
-      "Packages & Call"
+      "Share WhatsApp No"
     ],
     "followUpQuickReplies": [
-      "Book a Call",
+      "Share WhatsApp No",
       "Other Services"
     ],
     "responses": {
@@ -208,9 +208,7 @@
         "escalationReason": "User requested packages / discovery call"
       },
       "Book a Call": {
-        "text": "Bilkul! Bas apna Phone / WhatsApp number yahan reply kar dein (naam optional hai). Hamari team aapko kuch hi ghanton mein call karegi. Direct: +91 63765 84267",
-        "needsHumanAttention": true,
-        "escalationReason": "User requested callback"
+        "text": "Apna 10-digit WhatsApp number yahan reply karein (jaise 9876543210). Hamari team aapko jald hi connect karegi!"
       },
       "1": {
         "text": "Hum brands ke liye verified creators ke saath Influencer Campaigns aur ad-ready UGC videos banate hain. Apna product/goal batayein ya Call book karein!"
@@ -231,8 +229,12 @@
         "text": "Humare paas aapki requirement ke hisab se flexible customized packages hain. Hamari team aapko kuch hi ghanton mein connect karegi, ya call/WhatsApp karein: +91 63765 84267.",
         "needsHumanAttention": true,
         "escalationReason": "User requested packages / discovery call"
+      },
+      "Share WhatsApp No": {
+        "text": "Apna 10-digit WhatsApp number yahan reply karein (jaise 9876543210). Hamari team aapko jald hi connect karegi!"
       }
     },
-    "phoneCapturedText": "Thank you! Aapka number note kar liya gaya hai. Hamari team aapko kuch hi ghanton mein call karegi. Direct connect: +91 63765 84267"
+    "phoneCapturedText": "Thank you! Aapka number note kar liya gaya hai. Hamari team aapko kuch hi ghanton mein call karegi. Direct connect: +91 63765 84267",
+    "invalidPhoneText": "Please sahi 10-digit WhatsApp number bhejein (jaise 9876543210). Kam ya zyada digits accept nahi honge."
   }
 }

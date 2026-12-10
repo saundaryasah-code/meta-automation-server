@@ -425,17 +425,25 @@ export class WebhookProcessor {
       if (dmMenu) {
         const tapKey = quickPayload || text;
         const matchedTap = dmMenu.responses?.[tapKey] || dmMenu.responses?.[lowerText] || null;
-        const looksLikePhone = /(?:\+?\d[\d\s-]{8,}\d)/.test(text) && text.replace(/\D/g, '').length >= 10;
+        const digitsOnly = text.replace(/\D/g, '');
+        const lastAssistantMsg = [...history].reverse().find((m) => m.role === 'assistant')?.content || '';
+        const waitingForPhone = /10-digit|whatsapp|mobile number/i.test(lastAssistantMsg);
+        const isPureNumericAttempt = /^\+?[\d\s()-]{4,}$/.test(text);
+        const isValid10Digit = /^\d{10}$/.test(digitsOnly) || (/^91\d{10}$/.test(digitsOnly) && text.trim().startsWith('+91'));
+
         if (matchedTap) {
           replyText = matchedTap.text || String(matchedTap);
           quickRepliesToSend = matchedTap.quickReplies || dmMenu.followUpQuickReplies || null;
           needsHumanAttention = Boolean(matchedTap.needsHumanAttention);
           escalationReason = matchedTap.escalationReason || null;
-        } else if (looksLikePhone && dmMenu.phoneCapturedText) {
+        } else if (isValid10Digit && dmMenu.phoneCapturedText) {
           replyText = dmMenu.phoneCapturedText;
           quickRepliesToSend = dmMenu.followUpQuickReplies || null;
           needsHumanAttention = true;
-          escalationReason = `User shared phone number: ${text}`;
+          escalationReason = `User shared valid 10-digit number: ${digitsOnly.slice(-10)}`;
+        } else if ((waitingForPhone || isPureNumericAttempt) && !isValid10Digit && dmMenu.invalidPhoneText) {
+          replyText = dmMenu.invalidPhoneText;
+          quickRepliesToSend = dmMenu.followUpQuickReplies || null;
         } else if (isGreeting || (history.length === 0 && !activeVideo)) {
           replyText = dmMenu.welcomeText;
           quickRepliesToSend = dmMenu.quickReplies || null;
