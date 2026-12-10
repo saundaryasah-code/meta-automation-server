@@ -173,7 +173,7 @@
     }
   ],
   "dmMenu": {
-    "welcomeText": "Hi! Star Media mein aapka welcome hai. Aapko kaunsi service chahiye? Neeche tap karein:\nSite: https://www.starmediainfluencer.com",
+    "welcomeText": "Hi! Star Media mein aapka welcome hai. Aapko kaunsi service chahiye? Tap karein ya number (1-6) reply karein:\n\n1. Influencer & UGC Ads\n2. Paid Ads (Meta, Google, YouTube)\n3. E-commerce Store & Web/App\n4. Social Media & AI Videos\n5. 24/7 IG/FB/WhatsApp Automation\n6. Packages & Call Book\n\nSite: https://www.starmediainfluencer.com",
     "quickReplies": [
       "Influencer & UGC",
       "Paid Ads",
@@ -188,7 +188,7 @@
     ],
     "responses": {
       "Influencer & UGC": {
-        "text": "Hum brands ke liye verified creators ke saath Influencer Campaigns aur ad-ready UGC videos banate hain. Apna product ya goal batayein, ya call book karein!"
+        "text": "Hum brands ke liye verified creators ke saath Influencer Campaigns aur ad-ready UGC videos banate hain. Apna product/goal batayein ya Call book karein!"
       },
       "Paid Ads": {
         "text": "Hum Meta (FB/IG), Google, YouTube, LinkedIn aur E-commerce Ads end-to-end manage karte hain. Aap kis platform par ads chalana chahte hain?"
@@ -197,10 +197,10 @@
         "text": "Hum complete E-commerce store handling, custom Websites aur Mobile/Web Apps banate hain. Aapko naya store/site banwana hai ya existing scale karna hai?"
       },
       "Social Media & AI": {
-        "text": "Hum aapke Instagram, Facebook aur YouTube ki complete handling plus AI/Faceless Reels production karte hain. Aapka page handle kis niche mein hai?"
+        "text": "Hum aapke Instagram, Facebook aur YouTube ki complete handling plus AI/Faceless Reels banate hain. Aapka page kis niche mein hai?"
       },
       "24/7 Automation": {
-        "text": "Hum Instagram, Facebook aur WhatsApp par 24/7 Comment-to-DM aur AI chat automation setup karte hain. Kya aapko ye apne business page ke liye chahiye?"
+        "text": "Hum Instagram, Facebook aur WhatsApp par 24/7 Comment-to-DM aur AI chat automation setup karte hain. Kya ye aapko apne business page ke liye chahiye?"
       },
       "Packages & Call": {
         "text": "Humare paas aapki requirement ke hisab se flexible customized packages hain. Hamari team aapko kuch hi ghanton mein connect karegi, ya call/WhatsApp karein: +91 63765 84267.",
@@ -211,6 +211,26 @@
         "text": "Bilkul! Apna naam aur number yahan bhej dein, hamari team aapko kuch hi ghanton mein call karegi. Direct call/WhatsApp: +91 63765 84267.",
         "needsHumanAttention": true,
         "escalationReason": "User requested callback"
+      },
+      "1": {
+        "text": "Hum brands ke liye verified creators ke saath Influencer Campaigns aur ad-ready UGC videos banate hain. Apna product/goal batayein ya Call book karein!"
+      },
+      "2": {
+        "text": "Hum Meta (FB/IG), Google, YouTube, LinkedIn aur E-commerce Ads end-to-end manage karte hain. Aap kis platform par ads chalana chahte hain?"
+      },
+      "3": {
+        "text": "Hum complete E-commerce store handling, custom Websites aur Mobile/Web Apps banate hain. Aapko naya store/site banwana hai ya existing scale karna hai?"
+      },
+      "4": {
+        "text": "Hum aapke Instagram, Facebook aur YouTube ki complete handling plus AI/Faceless Reels banate hain. Aapka page kis niche mein hai?"
+      },
+      "5": {
+        "text": "Hum Instagram, Facebook aur WhatsApp par 24/7 Comment-to-DM aur AI chat automation setup karte hain. Kya ye aapko apne business page ke liye chahiye?"
+      },
+      "6": {
+        "text": "Humare paas aapki requirement ke hisab se flexible customized packages hain. Hamari team aapko kuch hi ghanton mein connect karegi, ya call/WhatsApp karein: +91 63765 84267.",
+        "needsHumanAttention": true,
+        "escalationReason": "User requested packages / discovery call"
       }
     }
   }
