@@ -173,7 +173,7 @@
     }
   ],
   "dmMenu": {
-    "welcomeText": "Hi! Star Media mein aapka welcome hai. Aapko kaunsi service chahiye? Tap karein ya number (1-6) reply karein:\n\n1. Influencer & UGC Ads\n2. Paid Ads (Meta, Google, YouTube)\n3. E-commerce Store & Web/App\n4. Social Media & AI Videos\n5. 24/7 IG/FB/WhatsApp Automation\n6. Packages & Call Book\n\nSite: https://www.starmediainfluencer.com",
+    "welcomeText": "Hi! Star Media mein aapka welcome hai. Neeche button tap karein ya apna message likhein:",
     "quickReplies": [
       "Influencer & UGC",
       "Paid Ads",
@@ -241,6 +241,68 @@
       }
     },
     "phoneCapturedText": "Thank you! Aapka number save ho gaya hai. Hamari team aapko jald hi connect karegi.",
-    "invalidPhoneText": "Please sahi 10-digit number likh kar bhejein."
+    "invalidPhoneText": "Please sahi 10-digit number likh kar bhejein.",
+    "templateElements": [
+      {
+        "title": "Star Media Services (1/2)",
+        "subtitle": "Kisi bhi option par tap karein",
+        "buttons": [
+          {
+            "type": "postback",
+            "title": "Influencer & UGC",
+            "payload": "Influencer & UGC"
+          },
+          {
+            "type": "postback",
+            "title": "Paid Ads",
+            "payload": "Paid Ads"
+          },
+          {
+            "type": "postback",
+            "title": "E-com & Web/App",
+            "payload": "E-com & Web/App"
+          }
+        ]
+      },
+      {
+        "title": "Services & Call (2/2)",
+        "subtitle": "Swipe karein aur tap karein",
+        "buttons": [
+          {
+            "type": "postback",
+            "title": "Social Media & AI",
+            "payload": "Social Media & AI"
+          },
+          {
+            "type": "postback",
+            "title": "24/7 Automation",
+            "payload": "24/7 Automation"
+          },
+          {
+            "type": "postback",
+            "title": "Book Call",
+            "payload": "Book Call"
+          }
+        ]
+      }
+    ],
+    "followUpTemplateElements": [
+      {
+        "title": "Next Step",
+        "subtitle": "Tap karein ya apna message likhein",
+        "buttons": [
+          {
+            "type": "postback",
+            "title": "Book Call",
+            "payload": "Book Call"
+          },
+          {
+            "type": "postback",
+            "title": "Other Services",
+            "payload": "Other Services"
+          }
+        ]
+      }
+    ]
   }
 }

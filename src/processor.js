@@ -82,7 +82,7 @@ export class WebhookProcessor {
       if (Array.isArray(entry.messaging)) {
         const platform = objectType === 'instagram' ? 'instagram_dm' : 'facebook_messenger';
         for (const msgEvent of entry.messaging) {
-          if (msgEvent.message) {
+          if (msgEvent.message || msgEvent.postback) {
             results.push(await this.processDirectMessage(client, platform, msgEvent));
           }
         }
@@ -347,10 +347,11 @@ export class WebhookProcessor {
 
   async processDirectMessage(client, platform, msgEvent) {
     const message = msgEvent?.message;
+    const postback = msgEvent?.postback;
     const senderId = String(msgEvent?.sender?.id || '');
     const recipientId = String(msgEvent?.recipient?.id || '');
-    const mid = String(message?.mid || '');
-    const text = String(message?.text || '').trim();
+    const mid = String(message?.mid || postback?.mid || '');
+    const text = String(message?.text || postback?.title || '').trim();
 
     if (!senderId || !text) return { status: 'ignored_empty_dm' };
     if (message?.is_echo) return { status: 'ignored_echo_dm', mid };
@@ -424,12 +425,13 @@ export class WebhookProcessor {
 
     try {
       const dmMenu = client.dmMenu || null;
-      const quickPayload = String(message?.quick_reply?.payload || '').trim();
+      const quickPayload = String(message?.quick_reply?.payload || postback?.payload || '').trim();
       const lowerText = text.toLowerCase();
       const isGreeting = /^(hi|hii+|hello|hey|namaste|start|menu|services|other services)$/i.test(lowerText);
 
       let replyText = null;
       let quickRepliesToSend = null;
+      let templateElementsToSend = null;
       let needsHumanAttention = false;
       let escalationReason = null;
 
@@ -445,19 +447,23 @@ export class WebhookProcessor {
         if (matchedTap) {
           replyText = matchedTap.text || String(matchedTap);
           quickRepliesToSend = matchedTap.quickReplies || dmMenu.followUpQuickReplies || null;
+          templateElementsToSend = matchedTap.templateElements || dmMenu.followUpTemplateElements || null;
           needsHumanAttention = Boolean(matchedTap.needsHumanAttention);
           escalationReason = matchedTap.escalationReason || null;
         } else if (isValid10Digit && dmMenu.phoneCapturedText) {
           replyText = dmMenu.phoneCapturedText;
           quickRepliesToSend = dmMenu.followUpQuickReplies || null;
+          templateElementsToSend = dmMenu.followUpTemplateElements || null;
           needsHumanAttention = true;
           escalationReason = `User shared valid 10-digit number: ${digitsOnly.slice(-10)}`;
         } else if ((waitingForPhone || isPureNumericAttempt) && !isValid10Digit && dmMenu.invalidPhoneText) {
           replyText = dmMenu.invalidPhoneText;
           quickRepliesToSend = dmMenu.followUpQuickReplies || null;
+          templateElementsToSend = dmMenu.followUpTemplateElements || null;
         } else if (isGreeting || (history.length === 0 && !activeVideo)) {
           replyText = dmMenu.welcomeText;
           quickRepliesToSend = dmMenu.quickReplies || null;
+          templateElementsToSend = dmMenu.templateElements || null;
         }
       }
 
@@ -477,6 +483,9 @@ export class WebhookProcessor {
         if (dmMenu?.followUpQuickReplies) {
           quickRepliesToSend = dmMenu.followUpQuickReplies;
         }
+        if (dmMenu?.followUpTemplateElements) {
+          templateElementsToSend = dmMenu.followUpTemplateElements;
+        }
       }
 
       if (platform === 'instagram_dm') {
@@ -485,16 +494,32 @@ export class WebhookProcessor {
           senderId,
           replyText,
           token,
-          quickRepliesToSend
+          templateElementsToSend ? null : quickRepliesToSend
         );
+        if (Array.isArray(templateElementsToSend) && templateElementsToSend.length > 0) {
+          await this.metaClient.sendInstagramTemplate(
+            client.meta.instagramAccountId,
+            senderId,
+            templateElementsToSend,
+            token
+          ).catch(() => {});
+        }
       } else {
         await this.metaClient.sendFacebookMessengerMessage(
           client.meta.facebookPageId,
           senderId,
           replyText,
           token,
-          quickRepliesToSend
+          templateElementsToSend ? null : quickRepliesToSend
         );
+        if (Array.isArray(templateElementsToSend) && templateElementsToSend.length > 0) {
+          await this.metaClient.sendFacebookTemplate(
+            client.meta.facebookPageId,
+            senderId,
+            templateElementsToSend,
+            token
+          ).catch(() => {});
+        }
       }
 
       this.store.addMessage(

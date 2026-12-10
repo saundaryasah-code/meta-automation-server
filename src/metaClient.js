@@ -140,6 +140,25 @@ export class MetaGraphClient {
     );
   }
 
+  async sendInstagramTemplate(igId, recipientUserId, elements, accessToken) {
+    return this.postGraph(
+      `${encodeURIComponent(igId)}/messages`,
+      {
+        recipient: { id: recipientUserId },
+        message: {
+          attachment: {
+            type: 'template',
+            payload: {
+              template_type: 'generic',
+              elements
+            }
+          }
+        }
+      },
+      accessToken
+    );
+  }
+
   async sendFacebookCommentReply(commentId, message, accessToken) {
     return this.postGraph(
       `${encodeURIComponent(commentId)}/comments`,
@@ -168,6 +187,26 @@ export class MetaGraphClient {
         recipient: { id: recipientPsid },
         messaging_type: 'RESPONSE',
         message: msgObj
+      },
+      accessToken
+    );
+  }
+
+  async sendFacebookTemplate(pageId, recipientPsid, elements, accessToken) {
+    return this.postGraph(
+      `${encodeURIComponent(pageId)}/messages`,
+      {
+        recipient: { id: recipientPsid },
+        messaging_type: 'RESPONSE',
+        message: {
+          attachment: {
+            type: 'template',
+            payload: {
+              template_type: 'generic',
+              elements
+            }
+          }
+        }
       },
       accessToken
     );
