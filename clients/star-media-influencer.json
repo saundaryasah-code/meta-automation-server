@@ -180,10 +180,10 @@
       "E-com & Web/App",
       "Social Media & AI",
       "24/7 Automation",
-      "Enter Number"
+      "Book Call"
     ],
     "followUpQuickReplies": [
-      "Enter Number",
+      "Book Call",
       "Other Services"
     ],
     "responses": {
@@ -208,7 +208,7 @@
         "escalationReason": "User requested packages / call"
       },
       "Book a Call": {
-        "text": "Apna 10-digit WhatsApp number likh kar bhejein."
+        "text": "Apna 10-digit WhatsApp number likhein."
       },
       "1": {
         "text": "Hum brands ke liye verified creators ke saath Influencer Campaigns aur ad-ready UGC videos banate hain. Apna product/goal batayein ya Call book karein!"
@@ -234,7 +234,10 @@
         "text": "Apna 10-digit WhatsApp number yahan reply karein (jaise 9876543210). Hamari team aapko jald hi connect karegi!"
       },
       "Enter Number": {
-        "text": "Apna 10-digit WhatsApp number likh kar bhejein."
+        "text": "Apna 10-digit WhatsApp number likhein."
+      },
+      "Book Call": {
+        "text": "Apna 10-digit WhatsApp number likhein."
       }
     },
     "phoneCapturedText": "Thank you! Aapka number save ho gaya hai. Hamari team aapko jald hi connect karegi.",

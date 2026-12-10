@@ -20,6 +20,8 @@ export class WebhookProcessor {
     this.store = store;
     this.metaClient = metaClient;
     this.customAiResponder = customAiResponder;
+    this.inFlightEvents = new Set();
+    this.recentDmKeys = new Map();
   }
 
   async handleWebhookPayload(payload) {
@@ -359,9 +361,18 @@ export class WebhookProcessor {
     ) {
       return { status: 'ignored_self_dm', mid };
     }
-    if (mid && this.store.isEventHandled(`dm:${mid}`)) {
+    const eventKey = mid ? `dm:${mid}` : '';
+    if (eventKey && (this.inFlightEvents.has(eventKey) || this.store.isEventHandled(eventKey))) {
       return { status: 'duplicate_skipped', mid };
     }
+    const recentKey = `${client.clientId}:${platform}:${senderId}:${text.toLowerCase()}`;
+    const lastSeenMs = this.recentDmKeys.get(recentKey) || 0;
+    if (Date.now() - lastSeenMs < 15000) {
+      return { status: 'duplicate_skipped', mid };
+    }
+    if (eventKey) this.inFlightEvents.add(eventKey);
+    this.recentDmKeys.set(recentKey, Date.now());
+    if (eventKey) this.store.markEventHandled(eventKey, client.clientId, platform, 'dm');
 
     const token = this.registry.getAccessToken(client, platform === 'instagram_dm');
     const msgTimestampIso = msgEvent.timestamp
