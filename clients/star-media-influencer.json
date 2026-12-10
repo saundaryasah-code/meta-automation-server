@@ -208,7 +208,9 @@
         "escalationReason": "User requested packages / call"
       },
       "Book a Call": {
-        "text": "Apna 10-digit WhatsApp number likhein."
+        "text": "Apna 10-digit WhatsApp number likhein.",
+        "templateElements": null,
+        "quickReplies": null
       },
       "1": {
         "text": "Hum brands ke liye verified creators ke saath Influencer Campaigns aur ad-ready UGC videos banate hain. Apna product/goal batayein ya Call book karein!"
@@ -234,10 +236,14 @@
         "text": "Apna 10-digit WhatsApp number yahan reply karein (jaise 9876543210). Hamari team aapko jald hi connect karegi!"
       },
       "Enter Number": {
-        "text": "Apna 10-digit WhatsApp number likhein."
+        "text": "Apna 10-digit WhatsApp number likhein.",
+        "templateElements": null,
+        "quickReplies": null
       },
       "Book Call": {
-        "text": "Apna 10-digit WhatsApp number likhein."
+        "text": "Apna 10-digit WhatsApp number likhein.",
+        "templateElements": null,
+        "quickReplies": null
       }
     },
     "phoneCapturedText": "Thank you! Aapka number save ho gaya hai. Hamari team aapko jald hi connect karegi.",
@@ -296,6 +302,19 @@
             "title": "Book Call",
             "payload": "Book Call"
           },
+          {
+            "type": "postback",
+            "title": "Other Services",
+            "payload": "Other Services"
+          }
+        ]
+      }
+    ],
+    "afterPhoneTemplateElements": [
+      {
+        "title": "Anything else?",
+        "subtitle": "Aur kisi service ke liye tap karein",
+        "buttons": [
           {
             "type": "postback",
             "title": "Other Services",

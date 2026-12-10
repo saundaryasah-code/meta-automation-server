@@ -446,20 +446,20 @@ export class WebhookProcessor {
 
         if (matchedTap) {
           replyText = matchedTap.text || String(matchedTap);
-          quickRepliesToSend = matchedTap.quickReplies || dmMenu.followUpQuickReplies || null;
-          templateElementsToSend = matchedTap.templateElements || dmMenu.followUpTemplateElements || null;
+          quickRepliesToSend = matchedTap.quickReplies !== undefined ? matchedTap.quickReplies : dmMenu.followUpQuickReplies || null;
+          templateElementsToSend = matchedTap.templateElements !== undefined ? matchedTap.templateElements : dmMenu.followUpTemplateElements || null;
           needsHumanAttention = Boolean(matchedTap.needsHumanAttention);
           escalationReason = matchedTap.escalationReason || null;
         } else if (isValid10Digit && dmMenu.phoneCapturedText) {
           replyText = dmMenu.phoneCapturedText;
-          quickRepliesToSend = dmMenu.followUpQuickReplies || null;
-          templateElementsToSend = dmMenu.followUpTemplateElements || null;
+          quickRepliesToSend = null;
+          templateElementsToSend = dmMenu.afterPhoneTemplateElements || null;
           needsHumanAttention = true;
           escalationReason = `User shared valid 10-digit number: ${digitsOnly.slice(-10)}`;
         } else if ((waitingForPhone || isPureNumericAttempt) && !isValid10Digit && dmMenu.invalidPhoneText) {
           replyText = dmMenu.invalidPhoneText;
-          quickRepliesToSend = dmMenu.followUpQuickReplies || null;
-          templateElementsToSend = dmMenu.followUpTemplateElements || null;
+          quickRepliesToSend = null;
+          templateElementsToSend = null;
         } else if (isGreeting || (history.length === 0 && !activeVideo)) {
           replyText = dmMenu.welcomeText;
           quickRepliesToSend = dmMenu.quickReplies || null;
