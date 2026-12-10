@@ -17,15 +17,14 @@
     "phone": "+91 63765 84267",
     "email": "contact@starmediainfluencer.com",
     "address": "Gurgaon, Gurgaon Sector 14, India, 110038",
-    "summary": "Star Media Influencer is a New Delhi / Gurgaon-based performance influencer marketing agency and verified creator network (10,000+ hand-verified Indian creators across 12+ niches, 4.8x Avg ROAS, 4.9/5 Brand Satisfaction).",
+    "summary": "Star Media Influencer is a full-service digital marketing, UGC & influencer campaign, paid ads, e-commerce, web/app, and 24/7 social automation agency.",
     "approvedFacts": [
-      "Audience Fraud Check & Real Demographic Fit across 10,000+ hand-verified Indian creators (avoids fake engagement).",
-      "5-Step Campaign System: AI-Assisted Brief, 94% Match Precision, Scroll-Stopping 0-2s Hooks, Simultaneous Drop (100% On-Time SLA), Live Telemetry + Automated Escrow Payouts.",
-      "UGC Content Engine delivers A/B Hook Variations, 4K Native Scripts, and Full Whitelisting Rights (+68% Ad CTR Lift).",
-      "Verified Creator Network offers brand collaborations from startups to Fortune 500 brands with Legal DRM Contracts and Automated Escrow Payouts.",
-      "Performance Tracking includes Affiliate Promo Codes, UTM Pixel Attribution, and Live GMV Dashboard (32% Lower CAC).",
-      "Flexible Campaign Packages: Starter Package (Micro & Nano + UGC Ads), Growth Package (Growth Mix + Affiliate Codes), and Scale Package (Macro & Category Leaders) — customized based on brand goals and requirements.",
-      "Creator Retainer Cohort: Application-only admission capped at 25 selected creators (mid-tier Indian creators 25K-250K+ followers), reviewed via 1-on-1 discovery call."
+      "Complete Social Media Handling (Instagram, Facebook, YouTube) & AI/Faceless Reels Production.",
+      "Paid Ads Management across Meta (FB/IG), Google, YouTube, LinkedIn, and E-commerce platforms.",
+      "E-commerce Store Setup & Handling plus Website and Mobile/Web Application Development.",
+      "Influencer Marketing Campaigns & UGC Content Engine (creator-led ad videos with hooks & whitelisting).",
+      "24/7 Instagram, Facebook & WhatsApp DM/Comment Automation Setup.",
+      "Flexible customized agency packages tailored to client goals — exact pricing shared on discovery call (+91 63765 84267)."
     ]
   },
   "guardrails": [
@@ -57,7 +56,7 @@
       ],
       "allowEmojiTrigger": true,
       "defaultCommentReply": "DM check karein!",
-      "defaultDmReply": "Hi! Star Media Influencer mein hum 10,000+ verified Indian creators ke saath audience fraud checks karke campaigns run karte hain.\nSite: https://www.starmediainfluencer.com\n\nAapko kya chahiye? Number reply karein:\n1. Brand campaign chalana hai\n2. Creator network join karna hai\n3. Packages ki jaankari / call book karni hai",
+      "defaultDmReply": "Hi! Hum brands ke liye verified creators aur UGC ad videos se high-converting campaigns chalate hain.\nSite: https://www.starmediainfluencer.com\n\nReply 1, 2 ya 3:\n1. Influencer / UGC campaign chahiye\n2. Creator network join karna hai\n3. Packages / call book karni hai",
       "approvedDetails": "Audience fraud & fake engagement checks across 10,000+ hand-verified Indian creators in 12+ niches (Fashion, Beauty, Tech, Finance, Fitness, Gaming, Food); 4.8x Avg ROAS; website starmediainfluencer.com; phone +91 63765 84267."
     },
     {
@@ -73,7 +72,7 @@
       ],
       "allowEmojiTrigger": true,
       "defaultCommentReply": "DM check karein!",
-      "defaultDmReply": "Hi! Humara 5-step system brief se lekar creator match, hooks aur live tracking sab handle karta hai (4.8x Avg ROAS).\nSite: https://www.starmediainfluencer.com\n\nNumber reply karein:\n1. Naya campaign start karna hai\n2. Process & timeline jaanna hai\n3. Team se call schedule karni hai",
+      "defaultDmReply": "Hi! Humara 5-step system brief se lekar creator match, hooks aur live tracking sab handle karta hai.\nSite: https://www.starmediainfluencer.com\n\nReply 1, 2 ya 3:\n1. Naya campaign start karna hai\n2. Agency services dekhni hain\n3. Team se call book karni hai",
       "approvedDetails": "5-step influencer campaign execution delivering 4.8x Avg ROAS with 100% On-Time SLA and live telemetry at starmediainfluencer.com."
     },
     {
@@ -89,7 +88,7 @@
       ],
       "allowEmojiTrigger": true,
       "defaultCommentReply": "DM bhej diya hai!",
-      "defaultDmReply": "Hi! Meta Ads ke liye hum A/B hooks, 4K scripts aur full whitelisting rights ke saath UGC videos banate hain (+68% Ad CTR Lift).\nSite: https://www.starmediainfluencer.com\n\nNumber reply karein:\n1. Brand ke liye UGC ads chahiye\n2. Sample & package details chahiye\n3. Team se baat karni hai",
+      "defaultDmReply": "Hi! Meta Ads ke liye hum creator-led UGC videos aur A/B hooks banate hain (+68% Ad CTR Lift).\nSite: https://www.starmediainfluencer.com\n\nReply 1, 2 ya 3:\n1. Brand ke liye UGC ads chahiye\n2. Paid Ads handling chahiye\n3. Team se baat karni hai",
       "approvedDetails": "UGC Content Engine provides A/B hook variations, 4K native scripts, and full whitelisting rights with +68% Ad CTR Lift for paid Meta Ads."
     },
     {
@@ -105,7 +104,7 @@
       ],
       "allowEmojiTrigger": true,
       "defaultCommentReply": "DM check karein!",
-      "defaultDmReply": "Hi! 10,000+ Verified Creator Network join karke paid brand deals, legal contracts aur escrow payouts paayein.\nApply: https://www.starmediainfluencer.com\n\nNumber reply karein:\n1. Creator network join karna hai\n2. 25-creator Retainer Cohort ki details\n3. Eligibility & payout process",
+      "defaultDmReply": "Hi! Humare Verified Creator Network se jud kar paid brand deals aur escrow payouts paayein.\nApply: https://www.starmediainfluencer.com\n\nReply 1, 2 ya 3:\n1. Creator network join karna hai\n2. Retainer Cohort ki details\n3. Team se connect karna hai",
       "approvedDetails": "10,000+ Verified Creator Network with legal DRM contracts, automated escrow payouts, and an application-only 25-creator Retainer Cohort at starmediainfluencer.com."
     },
     {
@@ -121,7 +120,7 @@
       ],
       "allowEmojiTrigger": true,
       "defaultCommentReply": "DM bhej diya hai!",
-      "defaultDmReply": "Hi! Hum affiliate codes, UTM tracking aur live GMV dashboard se creator campaigns ko sales mein convert karte hain (32% Lower CAC).\nSite: https://www.starmediainfluencer.com\n\nNumber reply karein:\n1. Performance campaign chalana hai\n2. Tracking & attribution samajhna hai\n3. Team se call book karni hai",
+      "defaultDmReply": "Hi! Hum Meta/Google Ads aur creator campaigns ko measurable sales mein convert karte hain.\nSite: https://www.starmediainfluencer.com\n\nReply 1, 2 ya 3:\n1. Paid Ads / ROI campaign chahiye\n2. E-commerce growth chahiye\n3. Team se call book karni hai",
       "approvedDetails": "Affiliate promo codes, UTM pixel attribution, live GMV dashboard, and 32% lower CAC for D2C brands."
     },
     {
@@ -137,7 +136,7 @@
       ],
       "allowEmojiTrigger": true,
       "defaultCommentReply": "DM check karein!",
-      "defaultDmReply": "Hi! Humare paas Instagram aur YouTube ke 12+ niches mein 10,000+ verified Indian creators hain.\nSite: https://www.starmediainfluencer.com\n\nNumber reply karein:\n1. Apne brand ke liye creators chahiye\n2. Niches & creator tiers dekhne hain\n3. Team se connect karna hai",
+      "defaultDmReply": "Hi! Humare paas 12+ niches mein verified creators aur complete social media handling packages hain.\nSite: https://www.starmediainfluencer.com\n\nReply 1, 2 ya 3:\n1. Brand ke liye creators chahiye\n2. Social media handling chahiye\n3. Team se connect karna hai",
       "approvedDetails": "10,000+ hand-verified Indian creators across 12+ niches on Instagram and YouTube with 4.9/5 brand satisfaction."
     },
     {
@@ -153,7 +152,7 @@
       ],
       "allowEmojiTrigger": true,
       "defaultCommentReply": "DM bhej diya hai!",
-      "defaultDmReply": "Hi! Hum peak se pehle trending sounds spot karke 0-2s hooks ke saath high-retention Reels banate hain.\nSite: https://www.starmediainfluencer.com\n\nNumber reply karein:\n1. Brand Reels strategy chahiye\n2. Creator growth ke liye jaanna hai\n3. Team se baat karni hai",
+      "defaultDmReply": "Hi! Hum trending sounds, AI/Faceless Reels aur 0-2s hooks ke saath high-retention content banate hain.\nSite: https://www.starmediainfluencer.com\n\nReply 1, 2 ya 3:\n1. Brand Reels / AI videos chahiye\n2. Social media handling chahiye\n3. Team se baat karni hai",
       "approvedDetails": "Trending Audio Forensics and Reels Blueprint spot emerging viral sounds pre-peak with Creative Hook Engineering."
     },
     {
@@ -169,8 +168,50 @@
       ],
       "allowEmojiTrigger": true,
       "defaultCommentReply": "Packages details DM mein share kar di hain!",
-      "defaultDmReply": "Hi! Humare paas brands ke liye 3 flexible packages hain jo aapke goal ke hisab se customize hote hain.\nSite: https://www.starmediainfluencer.com\n\nAapka goal kya hai? Number reply karein:\n1. Starter Package (Micro/Nano + UGC Ads)\n2. Growth Package (Growth Mix + Affiliate)\n3. Scale Package (Macro Creators + Custom)",
+      "defaultDmReply": "Hi! Humare paas aapki requirement ke hisab se flexible agency & campaign packages hain.\nSite: https://www.starmediainfluencer.com\n\nReply 1, 2 ya 3:\n1. Social Media / Ads package\n2. Influencer / UGC package\n3. Custom quote / call book karein",
       "approvedDetails": "Three flexible customizable packages (Starter, Growth, Scale) plus interactive Reach Estimator at starmediainfluencer.com; exact pricing shared on discovery call."
     }
-  ]
+  ],
+  "dmMenu": {
+    "welcomeText": "Hi! Star Media mein aapka welcome hai. Aapko kaunsi service chahiye? Neeche tap karein:\nSite: https://www.starmediainfluencer.com",
+    "quickReplies": [
+      "Influencer & UGC",
+      "Paid Ads",
+      "E-com & Web/App",
+      "Social Media & AI",
+      "24/7 Automation",
+      "Packages & Call"
+    ],
+    "followUpQuickReplies": [
+      "Book a Call",
+      "Other Services"
+    ],
+    "responses": {
+      "Influencer & UGC": {
+        "text": "Hum brands ke liye verified creators ke saath Influencer Campaigns aur ad-ready UGC videos banate hain. Apna product ya goal batayein, ya call book karein!"
+      },
+      "Paid Ads": {
+        "text": "Hum Meta (FB/IG), Google, YouTube, LinkedIn aur E-commerce Ads end-to-end manage karte hain. Aap kis platform par ads chalana chahte hain?"
+      },
+      "E-com & Web/App": {
+        "text": "Hum complete E-commerce store handling, custom Websites aur Mobile/Web Apps banate hain. Aapko naya store/site banwana hai ya existing scale karna hai?"
+      },
+      "Social Media & AI": {
+        "text": "Hum aapke Instagram, Facebook aur YouTube ki complete handling plus AI/Faceless Reels production karte hain. Aapka page handle kis niche mein hai?"
+      },
+      "24/7 Automation": {
+        "text": "Hum Instagram, Facebook aur WhatsApp par 24/7 Comment-to-DM aur AI chat automation setup karte hain. Kya aapko ye apne business page ke liye chahiye?"
+      },
+      "Packages & Call": {
+        "text": "Humare paas aapki requirement ke hisab se flexible customized packages hain. Hamari team aapko kuch hi ghanton mein connect karegi, ya call/WhatsApp karein: +91 63765 84267.",
+        "needsHumanAttention": true,
+        "escalationReason": "User requested packages / discovery call"
+      },
+      "Book a Call": {
+        "text": "Bilkul! Apna naam aur number yahan bhej dein, hamari team aapko kuch hi ghanton mein call karegi. Direct call/WhatsApp: +91 63765 84267.",
+        "needsHumanAttention": true,
+        "escalationReason": "User requested callback"
+      }
+    }
+  }
 }

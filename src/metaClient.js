@@ -114,12 +114,27 @@ export class MetaGraphClient {
     );
   }
 
-  async sendInstagramDm(igId, recipientUserId, message, accessToken) {
+  formatQuickReplies(quickReplies) {
+    if (!Array.isArray(quickReplies) || quickReplies.length === 0) return undefined;
+    return quickReplies.slice(0, 13).map((q) => {
+      const title = typeof q === 'string' ? q : q.title;
+      const payload = typeof q === 'string' ? q : q.payload || q.title;
+      return {
+        content_type: 'text',
+        title: String(title).slice(0, 20),
+        payload: String(payload)
+      };
+    });
+  }
+
+  async sendInstagramDm(igId, recipientUserId, message, accessToken, quickReplies = null) {
+    const formatted = this.formatQuickReplies(quickReplies);
+    const msgObj = formatted ? { text: message, quick_replies: formatted } : { text: message };
     return this.postGraph(
       `${encodeURIComponent(igId)}/messages`,
       {
         recipient: { id: recipientUserId },
-        message: { text: message }
+        message: msgObj
       },
       accessToken
     );
@@ -144,13 +159,15 @@ export class MetaGraphClient {
     );
   }
 
-  async sendFacebookMessengerMessage(pageId, recipientPsid, message, accessToken) {
+  async sendFacebookMessengerMessage(pageId, recipientPsid, message, accessToken, quickReplies = null) {
+    const formatted = this.formatQuickReplies(quickReplies);
+    const msgObj = formatted ? { text: message, quick_replies: formatted } : { text: message };
     return this.postGraph(
       `${encodeURIComponent(pageId)}/messages`,
       {
         recipient: { id: recipientPsid },
         messaging_type: 'RESPONSE',
-        message: { text: message }
+        message: msgObj
       },
       accessToken
     );

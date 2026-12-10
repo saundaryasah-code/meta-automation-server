@@ -412,29 +412,63 @@ export class WebhookProcessor {
     }
 
     try {
-      const aiResult = await generateGroundedReply({
-        client,
-        video: activeVideo,
-        channel: platform,
-        mode: 'dm_followup',
-        userText: text,
-        history,
-        customResponder: this.customAiResponder
-      });
+      const dmMenu = client.dmMenu || null;
+      const quickPayload = String(message?.quick_reply?.payload || '').trim();
+      const lowerText = text.toLowerCase();
+      const isGreeting = /^(hi|hii+|hello|hey|namaste|start|menu|services|other services)$/i.test(lowerText);
+
+      let replyText = null;
+      let quickRepliesToSend = null;
+      let needsHumanAttention = false;
+      let escalationReason = null;
+
+      if (dmMenu) {
+        const tapKey = quickPayload || text;
+        const matchedTap = dmMenu.responses?.[tapKey] || dmMenu.responses?.[lowerText] || null;
+        if (matchedTap) {
+          replyText = matchedTap.text || String(matchedTap);
+          quickRepliesToSend = matchedTap.quickReplies || dmMenu.followUpQuickReplies || null;
+          needsHumanAttention = Boolean(matchedTap.needsHumanAttention);
+          escalationReason = matchedTap.escalationReason || null;
+        } else if (isGreeting || (history.length === 0 && !activeVideo)) {
+          replyText = dmMenu.welcomeText;
+          quickRepliesToSend = dmMenu.quickReplies || null;
+        }
+      }
+
+      if (!replyText) {
+        const aiResult = await generateGroundedReply({
+          client,
+          video: activeVideo,
+          channel: platform,
+          mode: 'dm_followup',
+          userText: text,
+          history,
+          customResponder: this.customAiResponder
+        });
+        replyText = aiResult.reply;
+        needsHumanAttention = aiResult.needsHumanAttention;
+        escalationReason = aiResult.escalationReason;
+        if (dmMenu?.followUpQuickReplies) {
+          quickRepliesToSend = dmMenu.followUpQuickReplies;
+        }
+      }
 
       if (platform === 'instagram_dm') {
         await this.metaClient.sendInstagramDm(
           client.meta.instagramAccountId,
           senderId,
-          aiResult.reply,
-          token
+          replyText,
+          token,
+          quickRepliesToSend
         );
       } else {
         await this.metaClient.sendFacebookMessengerMessage(
           client.meta.facebookPageId,
           senderId,
-          aiResult.reply,
-          token
+          replyText,
+          token,
+          quickRepliesToSend
         );
       }
 
@@ -443,16 +477,16 @@ export class WebhookProcessor {
         platform,
         senderId,
         'assistant',
-        aiResult.reply
+        replyText
       );
 
-      if (aiResult.needsHumanAttention) {
+      if (needsHumanAttention) {
         this.store.upsertConversation({
           clientId: client.clientId,
           platform,
           userId: senderId,
           escalated: true,
-          escalationReason: aiResult.escalationReason
+          escalationReason
         });
       }
 
