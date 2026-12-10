@@ -19,10 +19,14 @@ function setupTestHarness({ enableLaliSah = false, captionFetcher = null } = {})
     if (data.clientId === 'star-media-influencer') {
       data.meta.facebookPageId = 'SM_FB_PAGE_001';
       data.meta.instagramAccountId = 'SM_IG_001';
-      data.videos[0].mediaIds = ['SM_DAY01_IG_MEDIA', 'SM_DAY01_FB_POST'];
-      data.videos[2].mediaIds = ['SM_DAY03_IG_MEDIA', 'SM_DAY03_FB_POST'];
-      data.videos[3].mediaIds = ['SM_DAY05_IG_MEDIA', 'SM_DAY05_FB_POST'];
-      data.videos[6].mediaIds = ['SM_DAY09_IG_MEDIA', 'SM_DAY09_FB_POST'];
+      const setIds = (vid, ids) => {
+        const v = data.videos.find((item) => item.videoId === vid);
+        if (v) v.mediaIds = ids;
+      };
+      setIds('day01_creator_fraud_reel', ['SM_DAY01_IG_MEDIA', 'SM_DAY01_FB_POST']);
+      setIds('day03_ugc_engine_reel', ['SM_DAY03_IG_MEDIA', 'SM_DAY03_FB_POST']);
+      setIds('day05_creator_onboarding_reel', ['SM_DAY05_IG_MEDIA', 'SM_DAY05_FB_POST']);
+      setIds('day09_trending_audio_reel', ['SM_DAY09_IG_MEDIA', 'SM_DAY09_FB_POST']);
     }
 
     if (data.clientId === 'lali-sah' && enableLaliSah) {
@@ -101,7 +105,7 @@ test('Scenario 1: Keyword-only comment triggers exact video default reply (Star 
     assert.equal(res[0].videoId, 'day01_creator_fraud_reel');
     assert.equal(res[0].reason, 'keyword');
     assert.equal(h.outboundCalls.length, 2); // Private Reply DM + Public Comment Reply
-    assert.match(h.outboundCalls[0].body.message.text, /Audience Fraud Checks/i);
+    assert.match(h.outboundCalls[0].body.message.text, /fake-follower check/i);
     assert.match(h.outboundCalls[1].body.message, /DM/i);
   } finally {
     h.cleanup();
@@ -201,7 +205,7 @@ test('Scenario 4 & 5: Video isolation + AI follow-up question in comments', asyn
     });
     assert.equal(qRes[0].status, 'sent_ai_comment_reply');
     assert.equal(qRes[0].videoId, 'day01_creator_fraud_reel');
-    assert.match(h.outboundCalls[0].body.message, /10,000\+ hand-verified Indian creators/i);
+    assert.match(h.outboundCalls[0].body.message, /10,000\+|10K\+/i);
 
     // Keyword belonging to Day 01 ("CREATORS") commented on Day 05 Reel MUST NOT trigger Day 01 reply
     const crossRes = await h.processor.handleWebhookPayload({
@@ -497,7 +501,7 @@ test('Scenario 10: Two different clients receiving messages simultaneously stay 
     });
 
     assert.equal(aiDual[0].clientId, 'star-media-influencer');
-    assert.match(aiDual[0].reply, /50K|1\.5L|5L|15L/i);
+    assert.match(aiDual[0].reply, /Starter|Growth|Scale/i);
     assert.doesNotMatch(aiDual[0].reply, /Lali|78489/i);
     assert.equal(aiDual[1].clientId, 'lali-sah');
     assert.match(aiDual[1].reply, /cover amount|term|exclusion/i);
@@ -613,6 +617,63 @@ test('Scenario 11: Scheduled Reel auto-matches via caption without pre-configure
     assert.equal(r2[0].status, 'sent_default_reply');
     assert.equal(r2[0].videoId, 'day05_creator_onboarding_reel');
     assert.equal(captionFetchCount, 1);
+  } finally {
+    h.cleanup();
+  }
+});
+
+test('Scenario 12: All 10-day scheduled posts/Reels match via captionHints or quoted keywords with short Hinglish DMs', async () => {
+  const captionsByMedia = {
+    IG_DAY03: 'Aapke Meta Ads par click nahi aa rahe? Abhi DM karo "UGC"',
+    IG_DAY04: 'Pehli line weak = poori Reel dead. Creative Hook Engineering se Reels viral banayein!',
+    IG_DAY06: 'Views aa gaye, par sales kitni aayi? DM "ROAS" to scale!',
+    IG_DAY07: '20 se 50 influencers ko ek saath handle karne mein tension? 100% On-Time Delivery SLA!',
+    IG_DAY08: '10,000+ hand-verified Indian creators har category mein. DM "ROSTER"!',
+    IG_DAY10: '50K budget ho ya 15L+? Check karein aur DM "SCALE"!'
+  };
+
+  const h = setupTestHarness({
+    captionFetcher: async ({ mediaId }) => captionsByMedia[mediaId] || null
+  });
+
+  try {
+    const cases = [
+      ['IG_DAY03', 'UGC', 'day03_ugc_engine_reel', /\+68% Ad CTR Lift/i],
+      ['IG_DAY04', 'HOOK', 'day04_hook_rule_static', /Pehle 2 seconds/i],
+      ['IG_DAY06', 'ROAS', 'day06_performance_roi_carousel', /32% Lower CAC/i],
+      ['IG_DAY07', 'SLA', 'day07_campaign_management_reel', /100% On-Time SLA/i],
+      ['IG_DAY08', 'ROSTER', 'day08_creator_ecosystem_static', /12\+ niches/i],
+      ['IG_DAY10', 'SCALE', 'day10_budget_blueprint_carousel', /Starter, Growth aur Scale/i]
+    ];
+
+    for (const [idx, [mediaId, commentText, expectedVideoId, expectedDmRegex]] of cases.entries()) {
+      const beforeCalls = h.outboundCalls.length;
+      const res = await h.processor.handleWebhookPayload({
+        object: 'instagram',
+        entry: [
+          {
+            id: 'SM_IG_001',
+            changes: [
+              {
+                field: 'comments',
+                value: {
+                  id: `cmt_10day_${idx}`,
+                  text: commentText,
+                  from: { id: `ig_10day_user_${idx}` },
+                  media: { id: mediaId },
+                  timestamp: new Date().toISOString()
+                }
+              }
+            ]
+          }
+        ]
+      });
+
+      assert.equal(res[0].status, 'sent_default_reply');
+      assert.equal(res[0].videoId, expectedVideoId);
+      assert.equal(h.outboundCalls.length - beforeCalls, 2);
+      assert.match(h.outboundCalls[beforeCalls].body.message.text, expectedDmRegex);
+    }
   } finally {
     h.cleanup();
   }

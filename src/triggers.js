@@ -60,7 +60,16 @@ export function findVideoByCaption(client, captionText = '') {
     }
   }
 
-  // Pass 2: General word-boundary keyword match in caption
+  // Pass 2: Explicit captionHints substring match (for scheduled posts without quoted keywords, e.g., Day 04, Day 07)
+  const lowerCaption = caption.toLowerCase();
+  for (const v of client.videos) {
+    for (const hint of v.captionHints || []) {
+      const h = String(hint || '').trim().toLowerCase();
+      if (h && lowerCaption.includes(h)) return v;
+    }
+  }
+
+  // Pass 3: General word-boundary keyword match in caption
   for (const v of client.videos) {
     if (matchKeyword(caption, v.keywords || [])) return v;
   }

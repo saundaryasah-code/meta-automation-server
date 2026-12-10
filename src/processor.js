@@ -434,6 +434,7 @@ export class WebhookProcessor {
       let templateElementsToSend = null;
       let needsHumanAttention = false;
       let escalationReason = null;
+      let usedAi = false;
 
       if (dmMenu) {
         const tapKey = quickPayload || text;
@@ -480,6 +481,7 @@ export class WebhookProcessor {
         replyText = aiResult.reply;
         needsHumanAttention = aiResult.needsHumanAttention;
         escalationReason = aiResult.escalationReason;
+        usedAi = true;
         if (dmMenu?.followUpQuickReplies) {
           quickRepliesToSend = dmMenu.followUpQuickReplies;
         }
@@ -547,9 +549,9 @@ export class WebhookProcessor {
         eventType: 'dm',
         targetId: senderId,
         videoId: activeVideo?.videoId || null,
-        action: 'ai_dm_reply',
-        status: aiResult.needsHumanAttention ? 'escalated' : 'sent',
-        detail: aiResult.escalationReason || aiResult.reply
+        action: usedAi ? 'ai_dm_reply' : 'menu_dm_reply',
+        status: needsHumanAttention ? 'escalated' : 'sent',
+        detail: escalationReason || replyText
       });
 
       return {
@@ -557,8 +559,8 @@ export class WebhookProcessor {
         clientId: client.clientId,
         platform,
         videoId: activeVideo?.videoId || null,
-        reply: aiResult.reply,
-        needsHumanAttention: aiResult.needsHumanAttention
+        reply: replyText,
+        needsHumanAttention
       };
     } catch (err) {
       this.store.logAction({
