@@ -425,11 +425,17 @@ export class WebhookProcessor {
       if (dmMenu) {
         const tapKey = quickPayload || text;
         const matchedTap = dmMenu.responses?.[tapKey] || dmMenu.responses?.[lowerText] || null;
+        const looksLikePhone = /(?:\+?\d[\d\s-]{8,}\d)/.test(text) && text.replace(/\D/g, '').length >= 10;
         if (matchedTap) {
           replyText = matchedTap.text || String(matchedTap);
           quickRepliesToSend = matchedTap.quickReplies || dmMenu.followUpQuickReplies || null;
           needsHumanAttention = Boolean(matchedTap.needsHumanAttention);
           escalationReason = matchedTap.escalationReason || null;
+        } else if (looksLikePhone && dmMenu.phoneCapturedText) {
+          replyText = dmMenu.phoneCapturedText;
+          quickRepliesToSend = dmMenu.followUpQuickReplies || null;
+          needsHumanAttention = true;
+          escalationReason = `User shared phone number: ${text}`;
         } else if (isGreeting || (history.length === 0 && !activeVideo)) {
           replyText = dmMenu.welcomeText;
           quickRepliesToSend = dmMenu.quickReplies || null;

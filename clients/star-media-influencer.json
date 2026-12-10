@@ -208,7 +208,7 @@
         "escalationReason": "User requested packages / discovery call"
       },
       "Book a Call": {
-        "text": "Bilkul! Apna naam aur number yahan bhej dein, hamari team aapko kuch hi ghanton mein call karegi. Direct call/WhatsApp: +91 63765 84267.",
+        "text": "Bilkul! Bas apna Phone / WhatsApp number yahan reply kar dein (naam optional hai). Hamari team aapko kuch hi ghanton mein call karegi. Direct: +91 63765 84267",
         "needsHumanAttention": true,
         "escalationReason": "User requested callback"
       },
@@ -232,6 +232,7 @@
         "needsHumanAttention": true,
         "escalationReason": "User requested packages / discovery call"
       }
-    }
+    },
+    "phoneCapturedText": "Thank you! Aapka number note kar liya gaya hai. Hamari team aapko kuch hi ghanton mein call karegi. Direct connect: +91 63765 84267"
   }
 }
