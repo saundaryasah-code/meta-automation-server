@@ -57,6 +57,22 @@ export function createApp({
       });
     }
 
+    if (req.method === 'GET' && url.pathname === '/privacy') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(
+        '<!doctype html><html><head><title>Privacy Policy</title></head><body style="font-family:sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.6"><h1>Privacy Policy</h1><p>This service processes Instagram and Facebook comments and direct messages solely to send automated replies requested by users interacting with authorized business pages.</p><p>We do not sell or share personal data with third parties. For privacy or data deletion requests, contact <a href="mailto:saundaryasah@gmail.com">saundaryasah@gmail.com</a>.</p></body></html>'
+      );
+      return;
+    }
+
+    if (req.method === 'GET' && url.pathname === '/data-deletion') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(
+        '<!doctype html><html><head><title>Data Deletion Instructions</title></head><body style="font-family:sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.6"><h1>User Data Deletion Instructions</h1><p>To request deletion of any stored comment or message interaction data, email <a href="mailto:saundaryasah@gmail.com">saundaryasah@gmail.com</a> with your Instagram or Facebook username. All matching records are deleted within 48 hours.</p></body></html>'
+      );
+      return;
+    }
+
     if (req.method === 'GET' && url.pathname === '/webhook') {
       const mode = url.searchParams.get('hub.mode');
       const token = url.searchParams.get('hub.verify_token');
