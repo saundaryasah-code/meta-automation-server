@@ -1,0 +1,40 @@
+{
+  "clientId": "lali-sah",
+  "brandName": "Lali Sah — Life Insurance Advisor",
+  "enabled": false,
+  "meta": {
+    "businessPortfolio": "Lali Sah",
+    "businessId": "1597920805353650",
+    "assetId": "1431436340062404",
+    "facebookPageId": "1431436340062404",
+    "instagramAccountId": "17841480341719096",
+    "accessTokenEnv": "TOKEN_LALI_SAH"
+  },
+  "businessInfo": {
+    "handle": "@lali.lifeadvisor",
+    "phone": "+91 78489 78277",
+    "address": "Panposh Basti, Tarney Colony, Rourkela, Odisha, 769004",
+    "summary": "Lali Sah is a Life Insurance Advisor in Rourkela helping families understand life insurance basics, cover amount, policy term, exclusions, and children's future planning in simple language (Plan • Protect • Prosper).",
+    "approvedFacts": [
+      "Always encourage checking cover amount, premium & policy term, and policy benefits/exclusions/conditions before deciding.",
+      "Direct Call / WhatsApp consultations are available at +91 78489 78277 (Panposh Basti, Tarney Colony, Rourkela, Odisha 769004)."
+    ]
+  },
+  "guardrails": [
+    "NEVER guarantee investment returns or claim payouts.",
+    "NEVER use the title 'Authorised Advisor'.",
+    "NEVER quote specific premiums, policy maturity figures, or personal claim eligibility—always escalate individual policy/premium/claim questions to Lali Sah directly."
+  ],
+  "escalationKeywords": [
+    "premium",
+    "quote",
+    "claim",
+    "maturity",
+    "guaranteed return",
+    "policy number",
+    "surrender",
+    "bonus"
+  ],
+  "escalationMessage": "Thank you for asking! Since premiums, benefits, and policy eligibility depend on individual details, Lali Sah will personally explain the exact options to you. Please call or WhatsApp +91 78489 78277 so she can assist you directly.",
+  "videos": []
+}

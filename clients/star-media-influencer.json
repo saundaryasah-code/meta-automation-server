@@ -1,0 +1,176 @@
+{
+  "clientId": "star-media-influencer",
+  "brandName": "Star Media Influencer",
+  "enabled": true,
+  "meta": {
+    "businessPortfolio": "Paisamaker",
+    "businessId": "208682970214958",
+    "assetId": "101249739449558",
+    "facebookPageId": "101249739449558",
+    "instagramAccountId": "17841456191157678",
+    "accessTokenEnv": "TOKEN_STAR_MEDIA_INFLUENCER",
+    "instagramAccessTokenEnv": "IG_TOKEN_STAR_MEDIA_INFLUENCER"
+  },
+  "businessInfo": {
+    "handle": "@starmedia_influencer",
+    "website": "https://www.starmediainfluencer.com",
+    "phone": "+91 63765 84267",
+    "email": "contact@starmediainfluencer.com",
+    "address": "Gurgaon, Gurgaon Sector 14, India, 110038",
+    "summary": "Star Media Influencer is a New Delhi / Gurgaon-based performance influencer marketing agency and verified creator network (10,000+ hand-verified Indian creators across 12+ niches, 4.8x Avg ROAS, 4.9/5 Brand Satisfaction).",
+    "approvedFacts": [
+      "Audience Fraud Check & Real Demographic Fit across 10,000+ hand-verified Indian creators (avoids fake engagement).",
+      "5-Step Campaign System: AI-Assisted Brief, 94% Match Precision, Scroll-Stopping 0-2s Hooks, Simultaneous Drop (100% On-Time SLA), Live Telemetry + Automated Escrow Payouts.",
+      "UGC Content Engine delivers A/B Hook Variations, 4K Native Scripts, and Full Whitelisting Rights (+68% Ad CTR Lift).",
+      "Verified Creator Network offers brand collaborations from startups to Fortune 500 brands with Legal DRM Contracts and Automated Escrow Payouts.",
+      "Performance Tracking includes Affiliate Promo Codes, UTM Pixel Attribution, and Live GMV Dashboard (32% Lower CAC).",
+      "Campaign Tier Ranges: Rs 50K-1.5L (Micro & Nano + UGC Ads), Rs 1.5L-5L (Growth Mix + Affiliate Codes), Rs 5L-15L+ (Macro & Category Leaders Simultaneous Drop).",
+      "Creator Retainer Cohort: Application-only admission capped at 25 selected creators (mid-tier Indian creators 25K-250K+ followers), reviewed via 1-on-1 discovery call."
+    ]
+  },
+  "guardrails": [
+    "Never invent custom campaign pricing, guaranteed views/sales numbers, or unapproved discounts.",
+    "Match natural Hinglish/English tone concisely without hype or fake promises.",
+    "If a user asks for custom enterprise pricing, contract terms, or specific creator rate cards not listed above, escalate to human review and share +91 63765 84267 / contact@starmediainfluencer.com."
+  ],
+  "escalationKeywords": [
+    "custom quote",
+    "exact pricing",
+    "legal dispute",
+    "refund",
+    "contract clause",
+    "invoice issue"
+  ],
+  "escalationMessage": "Thanks for reaching out to Star Media Influencer! For custom campaign quotes or specific account/contract questions, our campaign lead will connect with you directly. You can also call/WhatsApp +91 63765 84267 or email contact@starmediainfluencer.com.",
+  "videos": [
+    {
+      "videoId": "day01_creator_fraud_reel",
+      "title": "Day 01 - Creator Discovery & Audience Fraud Detection",
+      "mediaIds": [
+        "17973301838963605",
+        "101249739449558_1152209394347209"
+      ],
+      "topic": "Creator Discovery & Audience Fraud Detection (100K Followers = Fake Reach?)",
+      "keywords": [
+        "CREATORS",
+        "CREATOR"
+      ],
+      "allowEmojiTrigger": true,
+      "defaultCommentReply": "DM check karein!",
+      "defaultDmReply": "Hi! Star Media Influencer mein hum 10,000+ verified Indian creators ke saath audience fraud checks karke campaigns run karte hain.\nSite: https://www.starmediainfluencer.com\n\nAapko kya chahiye? Number reply karein:\n1. Brand campaign chalana hai\n2. Creator network join karna hai\n3. Pricing / call book karni hai",
+      "approvedDetails": "Audience fraud & fake engagement checks across 10,000+ hand-verified Indian creators in 12+ niches (Fashion, Beauty, Tech, Finance, Fitness, Gaming, Food); 4.8x Avg ROAS; website starmediainfluencer.com; phone +91 63765 84267."
+    },
+    {
+      "videoId": "day02_campaign_blueprint_carousel",
+      "title": "Day 02 - 5-Step Influencer Marketing Process",
+      "mediaIds": [
+        "18025277852728421",
+        "101249739449558_1152978247603657"
+      ],
+      "topic": "5-Step Influencer Marketing Process (4.8x Avg ROAS)",
+      "keywords": [
+        "GROWTH"
+      ],
+      "allowEmojiTrigger": true,
+      "defaultCommentReply": "DM check karein!",
+      "defaultDmReply": "Hi! Humara 5-step system brief se lekar creator match, hooks aur live tracking sab handle karta hai (4.8x Avg ROAS).\nSite: https://www.starmediainfluencer.com\n\nNumber reply karein:\n1. Naya campaign start karna hai\n2. Process & timeline jaanna hai\n3. Team se call schedule karni hai",
+      "approvedDetails": "5-step influencer campaign execution delivering 4.8x Avg ROAS with 100% On-Time SLA and live telemetry at starmediainfluencer.com."
+    },
+    {
+      "videoId": "day03_ugc_engine_reel",
+      "title": "Day 03 - UGC Content Engine (+68% Ad CTR Lift)",
+      "mediaIds": [
+        "REPLACE_DAY03_IG_MEDIA_ID",
+        "REPLACE_DAY03_FB_POST_ID"
+      ],
+      "topic": "UGC Content Engine for Meta Ads (+68% Ad CTR Lift)",
+      "keywords": [
+        "UGC"
+      ],
+      "allowEmojiTrigger": true,
+      "defaultCommentReply": "DM bhej diya hai!",
+      "defaultDmReply": "Hi! Meta Ads ke liye hum A/B hooks, 4K scripts aur full whitelisting rights ke saath UGC videos banate hain (+68% Ad CTR Lift).\nSite: https://www.starmediainfluencer.com\n\nNumber reply karein:\n1. Brand ke liye UGC ads chahiye\n2. Sample & package details chahiye\n3. Team se baat karni hai",
+      "approvedDetails": "UGC Content Engine provides A/B hook variations, 4K native scripts, and full whitelisting rights with +68% Ad CTR Lift for paid Meta Ads."
+    },
+    {
+      "videoId": "day05_creator_onboarding_reel",
+      "title": "Day 05 - Creator Network Onboarding (Escrow Payouts & DRM)",
+      "mediaIds": [
+        "REPLACE_DAY05_IG_MEDIA_ID",
+        "REPLACE_DAY05_FB_POST_ID"
+      ],
+      "topic": "Verified Creator Network Onboarding, Legal DRM Contracts & Automated Escrow Payouts",
+      "keywords": [
+        "JOIN"
+      ],
+      "allowEmojiTrigger": true,
+      "defaultCommentReply": "DM check karein!",
+      "defaultDmReply": "Hi! 10,000+ Verified Creator Network join karke paid brand deals, legal contracts aur escrow payouts paayein.\nApply: https://www.starmediainfluencer.com\n\nNumber reply karein:\n1. Creator network join karna hai\n2. 25-creator Retainer Cohort ki details\n3. Eligibility & payout process",
+      "approvedDetails": "10,000+ Verified Creator Network with legal DRM contracts, automated escrow payouts, and an application-only 25-creator Retainer Cohort at starmediainfluencer.com."
+    },
+    {
+      "videoId": "day06_performance_roi_carousel",
+      "title": "Day 06 - Performance Influencer Marketing (32% Lower CAC)",
+      "mediaIds": [
+        "REPLACE_DAY06_IG_MEDIA_ID",
+        "REPLACE_DAY06_FB_POST_ID"
+      ],
+      "topic": "Performance ROI Tracking (Affiliate Codes, UTM Pixel, Live GMV Dashboard)",
+      "keywords": [
+        "ROAS"
+      ],
+      "allowEmojiTrigger": true,
+      "defaultCommentReply": "DM bhej diya hai!",
+      "defaultDmReply": "Hi! Hum affiliate codes, UTM tracking aur live GMV dashboard se creator campaigns ko sales mein convert karte hain (32% Lower CAC).\nSite: https://www.starmediainfluencer.com\n\nNumber reply karein:\n1. Performance campaign chalana hai\n2. Tracking & attribution samajhna hai\n3. Team se call book karni hai",
+      "approvedDetails": "Affiliate promo codes, UTM pixel attribution, live GMV dashboard, and 32% lower CAC for D2C brands."
+    },
+    {
+      "videoId": "day08_creator_ecosystem_static",
+      "title": "Day 08 - 10,000+ Verified Voices Across 12+ Niches",
+      "mediaIds": [
+        "REPLACE_DAY08_IG_MEDIA_ID",
+        "REPLACE_DAY08_FB_POST_ID"
+      ],
+      "topic": "Multi-Niche Vetted Creator Roster (Instagram & YouTube)",
+      "keywords": [
+        "ROSTER"
+      ],
+      "allowEmojiTrigger": true,
+      "defaultCommentReply": "DM check karein!",
+      "defaultDmReply": "Hi! Humare paas Instagram aur YouTube ke 12+ niches mein 10,000+ verified Indian creators hain.\nSite: https://www.starmediainfluencer.com\n\nNumber reply karein:\n1. Apne brand ke liye creators chahiye\n2. Niches & creator tiers dekhne hain\n3. Team se connect karna hai",
+      "approvedDetails": "10,000+ hand-verified Indian creators across 12+ niches on Instagram and YouTube with 4.9/5 brand satisfaction."
+    },
+    {
+      "videoId": "day09_trending_audio_reel",
+      "title": "Day 09 - Trending Audio Forensics & Reels Blueprint",
+      "mediaIds": [
+        "REPLACE_DAY09_IG_MEDIA_ID",
+        "REPLACE_DAY09_FB_POST_ID"
+      ],
+      "topic": "Trending Audio Forensics & Pre-Peak Viral Reels Strategy",
+      "keywords": [
+        "TREND"
+      ],
+      "allowEmojiTrigger": true,
+      "defaultCommentReply": "DM bhej diya hai!",
+      "defaultDmReply": "Hi! Hum peak se pehle trending sounds spot karke 0-2s hooks ke saath high-retention Reels banate hain.\nSite: https://www.starmediainfluencer.com\n\nNumber reply karein:\n1. Brand Reels strategy chahiye\n2. Creator growth ke liye jaanna hai\n3. Team se baat karni hai",
+      "approvedDetails": "Trending Audio Forensics and Reels Blueprint spot emerging viral sounds pre-peak with Creative Hook Engineering."
+    },
+    {
+      "videoId": "day10_budget_blueprint_carousel",
+      "title": "Day 10 - Campaign Budget Blueprint (Rs 50K to Rs 15L+)",
+      "mediaIds": [
+        "REPLACE_DAY10_IG_MEDIA_ID",
+        "REPLACE_DAY10_FB_POST_ID"
+      ],
+      "topic": "Campaign Budget Tiers & Reach Estimator (Rs 50K to Rs 15L+)",
+      "keywords": [
+        "SCALE"
+      ],
+      "allowEmojiTrigger": true,
+      "defaultCommentReply": "DM check karein!",
+      "defaultDmReply": "Hi! Humare 3 campaign tiers hain: Rs 50K-1.5L, Rs 1.5L-5L, aur Rs 5L-15L+.\nEstimator: https://www.starmediainfluencer.com\n\nApna tier reply karein:\n1. Rs 50K - 1.5L (Micro/Nano + UGC)\n2. Rs 1.5L - 5L (Growth + Affiliate)\n3. Rs 5L - 15L+ (Macro Drop)",
+      "approvedDetails": "Three structured budget tiers (Rs 50K-1.5L, Rs 1.5L-5L, Rs 5L-15L+) plus an interactive Estimated Reach & Projected Leads tool at starmediainfluencer.com."
+    }
+  ]
+}

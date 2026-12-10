@@ -1,0 +1,48 @@
+{
+  "clientId": "hisar-stock-analysis",
+  "brandName": "Hisar Stock Analysis Institute",
+  "enabled": false,
+  "meta": {
+    "businessPortfolio": "Saundarya Sah",
+    "assetId": "1448702851660890",
+    "facebookPageId": "REPLACE_WITH_HISAR_FB_PAGE_ID",
+    "instagramAccountId": "REPLACE_WITH_HISAR_IG_ID",
+    "accessTokenEnv": "TOKEN_HISAR_STOCK"
+  },
+  "businessInfo": {
+    "handle": "@hisar_stockanalysis",
+    "phone": "9951800029",
+    "address": "Shop No. 61, 2nd Floor, New Anaj Mandi, Near Sector 14, Hisar, Haryana, 125001",
+    "summary": "Hisar Stock Analysis teaches technical analysis, price action, chart reading, candlestick patterns, and risk management from basic to advanced with Free Demo Classes.",
+    "approvedFacts": [
+      "Free Demo Class bookings are available via phone/WhatsApp at 9951800029.",
+      "Offline institute location: Shop No. 61, 2nd Floor, New Anaj Mandi, Near Sector 14, Hisar (125001)."
+    ]
+  },
+  "guardrails": [
+    "NEVER give live buy/sell stock tips, profit guarantees, or SEBI-regulated investment advice.",
+    "Focus strictly on educational technical analysis, price action learning, and Free Demo Class booking."
+  ],
+  "escalationKeywords": [
+    "fee",
+    "fees",
+    "batch timing",
+    "stock tip",
+    "buy or sell",
+    "guaranteed profit"
+  ],
+  "escalationMessage": "Thanks for reaching out to Hisar Stock Analysis! For batch timings, course fees, or to book your Free Demo Class, please call or WhatsApp 9951800029 directly.",
+  "videos": [
+    {
+      "videoId": "hisar_fake_breakout_reel",
+      "title": "Fake Breakout vs Real Breakout Reel",
+      "mediaIds": ["REPLACE_HISAR_BREAKOUT_IG_MEDIA_ID"],
+      "topic": "Price Action & Real vs Fake Breakout Rules",
+      "keywords": ["BREAKOUT"],
+      "allowEmojiTrigger": true,
+      "defaultCommentReply": "Sent you the Price Action & Free Demo Class details in DM!",
+      "defaultDmReply": "Hey! Thanks for commenting on our Breakout Reel. To learn Price Action and Chart Reading from basic to advanced, book your Free Demo Class with Hisar Stock Analysis at 9951800029 (Shop No. 61, 2nd Floor, New Anaj Mandi, Near Sector 14, Hisar).",
+      "approvedDetails": "3 breakout rules: full candle body close above resistance, strong volume spike, retest confirmation with proper stop-loss; Free Demo Class at 9951800029."
+    }
+  ]
+}

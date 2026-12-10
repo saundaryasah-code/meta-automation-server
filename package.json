@@ -1,0 +1,13 @@
+{
+  "name": "meta-multi-client-automation",
+  "version": "1.0.0",
+  "description": "Multi-client Meta (Instagram & Facebook) Comment-to-DM and AI Follow-Up Automation Server",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/automation.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

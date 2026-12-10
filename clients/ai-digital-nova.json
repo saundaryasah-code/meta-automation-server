@@ -1,0 +1,23 @@
+{
+  "clientId": "ai-digital-nova",
+  "brandName": "AI Digital Nova",
+  "enabled": false,
+  "meta": {
+    "businessPortfolio": "AI Digital Nova By Saundarya",
+    "businessId": "2198961540669880",
+    "assetId": "1377265272131561",
+    "facebookPageId": "REPLACE_WITH_AI_DIGITAL_NOVA_FB_PAGE_ID",
+    "instagramAccountId": "1377265272131561",
+    "accessTokenEnv": "TOKEN_AI_DIGITAL_NOVA"
+  },
+  "businessInfo": {
+    "handle": "@aidigitalnova",
+    "summary": "AI Digital Nova digital marketing agency (add approved services, contact details, and FAQs before enabling).",
+    "approvedFacts": []
+  },
+  "guardrails": [
+    "Do not invent pricing or services until approved facts are populated."
+  ],
+  "escalationKeywords": ["price", "quote", "package"],
+  "videos": []
+}
